@@ -1,14 +1,24 @@
+import { useState } from "react";
 import Post from "./Post";
 import NewPost from "./NewPost";
 
 import styles from "./PostsList.module.css";
 
 function PostsList() {
+  const [enteredBody, setEnteredBody] = useState("");
+  const bodyChangeHandler = (event) => setEnteredBody(event.target.value);
+
+  const [enteredAuthor, setEnteredAuthor] = useState("");
+  const authorChangeHandler = (event) => setEnteredAuthor(event.target.value);
+
   return (
     <>
-      <NewPost />
+      <NewPost
+        onBodyChange={bodyChangeHandler}
+        onAuthorChange={authorChangeHandler}
+      />
       <ul className={styles.posts}>
-        <Post author="Michele" body="React.js is awesome!" />
+        <Post author={enteredAuthor} body={enteredBody} />
         <Post author="Sara" body="I love React.js too!" />
       </ul>
     </>
