@@ -5,10 +5,7 @@ import Modal from "./Modal";
 
 import styles from "./PostsList.module.css";
 
-function PostsList() {
-  const [modalIsOpen, setModalIsOpen] = useState(true);
-  const closeModalHandler = () => setModalIsOpen(false);
-
+function PostsList({ isPosting, onStopPosting }) {
   const [enteredBody, setEnteredBody] = useState("");
   const bodyChangeHandler = (event) => setEnteredBody(event.target.value);
 
@@ -17,9 +14,9 @@ function PostsList() {
 
   let modal = null;
 
-  if (modalIsOpen) {
+  if (isPosting) {
     modal = (
-      <Modal onClose={closeModalHandler}>
+      <Modal onClose={onStopPosting}>
           <NewPost
             onBodyChange={bodyChangeHandler}
             onAuthorChange={authorChangeHandler}
