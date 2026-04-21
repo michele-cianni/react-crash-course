@@ -2,21 +2,21 @@ import { useState } from "react"
 
 import styles from "./NewPost.module.css";
 
-function NewPost({ onCancel }) {
+function NewPost({ onCancel, onAddPost }) {
 
     const [enteredBody, setEnteredBody] = useState("");
-    const bodyChangeHandler = (event) => setEnteredBody(event.target.value);
+    const bodyChangeHandler = event => setEnteredBody(event.target.value);
   
     const [enteredAuthor, setEnteredAuthor] = useState("");
-    const authorChangeHandler = (event) => setEnteredAuthor(event.target.value);
+    const authorChangeHandler = event => setEnteredAuthor(event.target.value);
 
-    const submitHandler = (event) => {
+    const submitHandler = event => {
       event.preventDefault();
       const postData = {
         body: enteredBody,
         author: enteredAuthor
       }
-      console.log(postData);
+      onAddPost(postData);
       onCancel();
     }
     
