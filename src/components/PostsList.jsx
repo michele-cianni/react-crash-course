@@ -8,14 +8,17 @@ import styles from "./PostsList.module.css";
 
 function PostsList({ isPosting, onStopPosting }) {
   const [posts, setPosts] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
 
   // Without useEffect, this would run on every render, 
   // causing an infinite loop of fetches and state updates.
   useEffect(() => {
     async function fetchPosts() {
+      setIsLoading(true);
       const response = await fetch("http://localhost:8080/posts");
       const resData = await response.json();
       setPosts(resData.posts);
+      setIsLoading(false);
     }
     
     fetchPosts();
@@ -43,10 +46,18 @@ function PostsList({ isPosting, onStopPosting }) {
           <NewPost onCancel={onStopPosting} onAddPost={addPostHandler} />
         </Modal>
       )}
-      {posts.length > 0 && (
+
+      {isLoading && (
+        <div style={{ textAlign: "center", color: "white" }}>
+          <h2>Loading...</h2>
+        </div>
+      )}
+
+      {!isLoading && posts.length > 0 && (
         <ul className={styles.posts}>{posts.map(newPost)}</ul>
       )}
-      {posts.length === 0 && (
+
+      {!isLoading && posts.length === 0 && (
         <div style={{ textAlign: "center", color: "white" }}>
           <h2>There are no posts yet.</h2>
           <p>Start adding some!</p>
