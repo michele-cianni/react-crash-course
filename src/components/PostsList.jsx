@@ -1,28 +1,13 @@
-import { useState, useEffect } from "react";
+import { useLoaderData } from "react-router-dom";
 
 import Post from "./Post";
 
 import styles from "./PostsList.module.css";
 
 function PostsList() {
-  const [posts, setPosts] = useState([]);
-  const [isLoading, setIsLoading] = useState(false);
+  const posts = useLoaderData();
 
-  // Without useEffect, this would run on every render, 
-  // causing an infinite loop of fetches and state updates.
-  useEffect(() => {
-    async function fetchPosts() {
-      setIsLoading(true);
-      const response = await fetch("http://localhost:8080/posts");
-      const resData = await response.json();
-      setPosts(resData.posts);
-      setIsLoading(false);
-    }
-    
-    fetchPosts();
-  }, []);
-
-  const addPostHandler = (postData) => {
+  /*const addPostHandler = (postData) => {
     fetch("http://localhost:8080/posts", {
       method: "POST",
       body: JSON.stringify(postData),
@@ -31,25 +16,23 @@ function PostsList() {
       },
     });
     setPosts((existingPosts) => [postData, ...existingPosts]);
-  };
-
-  const newPost = (post) => (
-    <Post key={post.author + post.body} author={post.author} body={post.body} />
-  );
+  };*/
 
   return (
     <>
-      {isLoading && (
-        <div style={{ textAlign: "center", color: "white" }}>
-          <h2>Loading...</h2>
-        </div>
+      {posts.length > 0 && (
+        <ul className={styles.posts}>
+          {posts.map((post) => (
+            <Post
+              key={post.author + post.body}
+              author={post.author}
+              body={post.body}
+            />
+          ))}
+        </ul>
       )}
 
-      {!isLoading && posts.length > 0 && (
-        <ul className={styles.posts}>{posts.map(newPost)}</ul>
-      )}
-
-      {!isLoading && posts.length === 0 && (
+      {posts.length === 0 && (
         <div style={{ textAlign: "center", color: "white" }}>
           <h2>There are no posts yet.</h2>
           <p>Start adding some!</p>

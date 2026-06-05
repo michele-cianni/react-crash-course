@@ -20,7 +20,7 @@ app.use((req, res, next) => {
 app.get('/posts', async (req, res) => {
   const storedPosts = await getStoredPosts();
   // Simulate a delay to demonstrate the loading state in the frontend
-  await new Promise((resolve) => setTimeout(() => resolve(), 1500)); 
+  //await new Promise((resolve) => setTimeout(() => resolve(), 1500)); 
   res.json({ posts: storedPosts });
 });
 
