@@ -6,7 +6,7 @@ import "./index.css";
 import Posts from "./routes/Posts.jsx";
 import NewPost from "./routes/NewPost.jsx";
 import RootLayout from "./routes/RootLayout.jsx";
-import {loader as postsLoader} from "./lib/posts.js";
+import { getPosts, createPost } from "./lib/posts.js";
 
 const router = createBrowserRouter([
   {
@@ -16,8 +16,10 @@ const router = createBrowserRouter([
       {
         path: "/",
         element: <Posts />,
-        loader: postsLoader,
-        children: [{ path: "/new-post", element: <NewPost /> }],
+        loader: getPosts,
+        children: [
+          { path: "/new-post", element: <NewPost />, action: createPost },
+        ],
       },
     ],
   },

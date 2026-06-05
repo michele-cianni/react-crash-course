@@ -1,41 +1,19 @@
-import { useState } from "react";
+import { Link, Form } from "react-router-dom";
 
 import styles from "./NewPost.module.css";
 import Modal from "../components/Modal";
-import { Link } from "react-router-dom";
 
-function NewPost({ onCancel, onAddPost }) {
-  const [enteredBody, setEnteredBody] = useState("");
-  const bodyChangeHandler = (event) => setEnteredBody(event.target.value);
-
-  const [enteredAuthor, setEnteredAuthor] = useState("");
-  const authorChangeHandler = (event) => setEnteredAuthor(event.target.value);
-
-  const submitHandler = (event) => {
-    event.preventDefault();
-    const postData = {
-      body: enteredBody,
-      author: enteredAuthor,
-    };
-    onAddPost(postData);
-    onCancel();
-  };
-
+function NewPost() {
   return (
     <Modal>
-      <form className={styles.form} onSubmit={submitHandler}>
+      <Form method="post" className={styles.form}>
         <p>
           <label htmlFor="body">Text</label>
-          <textarea id="body" required rows={3} onChange={bodyChangeHandler} />
+          <textarea id="body" name="body" required rows={3} />
         </p>
         <p>
           <label htmlFor="name">Your name</label>
-          <input
-            type="text"
-            id="name"
-            required
-            onChange={authorChangeHandler}
-          />
+          <input type="text" id="name" name="author" required />
         </p>
         <p className={styles.actions}>
           <Link to=".." type="button">
@@ -43,7 +21,7 @@ function NewPost({ onCancel, onAddPost }) {
           </Link>
           <button type="submit">Submit</button>
         </p>
-      </form>
+      </Form>
     </Modal>
   );
 }
