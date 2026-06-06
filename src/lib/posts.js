@@ -6,6 +6,12 @@ export async function getPosts() {
   return resData.posts;
 }
 
+export async function getPostById({ params}) {
+  const response = await fetch(`http://localhost:8080/posts/${params.id}`);
+  const resData = await response.json();
+  return resData.post;
+}
+
 export async function createPost({ request }) {
   const formData = await request.formData();
   const postData = Object.fromEntries(formData);

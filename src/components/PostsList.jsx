@@ -13,7 +13,8 @@ function PostsList() {
         <ul className={styles.posts}>
           {posts.map((post) => (
             <Post
-              key={post.author + post.body}
+              key={post.id}
+              id={post.id}
               author={post.author}
               body={post.body}
             />

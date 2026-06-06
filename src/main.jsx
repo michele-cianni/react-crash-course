@@ -5,8 +5,9 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import "./index.css";
 import Posts from "./routes/Posts.jsx";
 import NewPost from "./routes/NewPost.jsx";
+import PostDetails from "./routes/PostDetails.jsx";
 import RootLayout from "./routes/RootLayout.jsx";
-import { getPosts, createPost } from "./lib/posts.js";
+import { getPosts, getPostById, createPost } from "./lib/posts.js";
 
 const router = createBrowserRouter([
   {
@@ -19,6 +20,7 @@ const router = createBrowserRouter([
         loader: getPosts,
         children: [
           { path: "/new-post", element: <NewPost />, action: createPost },
+          { path: "/:id", element: <PostDetails />, loader: getPostById }
         ],
       },
     ],
